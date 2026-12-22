@@ -1,0 +1,625 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلهام | حكاية جمالٍ مغربيّ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Aref Ruqaa, Amiri, Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldDeep: '#0D4A3A',
+                        emeraldDark: '#072C22',
+                        crimsonRoyal: '#8B1E28',
+                        crimsonDark: '#5A1118',
+                        goldAntique: '#D4AF37',
+                        goldLight: '#F3D999',
+                        sandWarm: '#FAF5EB',
+                        sandCard: '#F4EBD9',
+                    },
+                    fontFamily: {
+                        ruqaa: ['"Aref Ruqaa"', 'serif'],
+                        amiri: ['"Amiri"', 'serif'],
+                        tajawal: ['"Tajawal"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #FAF5EB;
+            color: #1F2937;
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Moroccan Zellige Background Pattern */
+        .zellige-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.12'%3E%3Cpath d='M30 0l7.5 15L52.5 15l-7.5 15 7.5 15-15 0L30 60l-7.5-15L7.5 45l7.5-15L7.5 15l15 0L30 0zm0 11.2L24.7 21.8H13.1l5.8 10.6-5.8 10.6h11.6L30 53.6l5.3-10.6h11.6l-5.8-10.6 5.8-10.6H35.3L30 11.2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .zellige-dark-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23F3D999' stroke-opacity='0.12' stroke-width='1'%3E%3Cpath d='M40 0l10 20 20 10-20 10-10 20-10-20-20-10 20-10L40 0zm0 15l-5 10-10 5 10 5 5 10 5-10 10-5-10-5-5-10z'/%3E%3Ccircle cx='40' cy='40' r='3' fill='%23D4AF37' fill-opacity='0.15'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Hero Gradient */
+        .hero-gradient {
+            background: radial-gradient(circle at top center, #8B1E28 0%, #5A1118 40%, #0D4A3A 85%, #072C22 100%);
+        }
+
+        /* Moroccan Keyhole / Qous Arch Frame */
+        .moroccan-arch {
+            border-top-left-radius: 50% 180px;
+            border-top-right-radius: 50% 180px;
+            border-bottom-left-radius: 1.5rem;
+            border-bottom-right-radius: 1.5rem;
+            position: relative;
+        }
+        
+        @media (min-width: 768px) {
+            .moroccan-arch {
+                border-top-left-radius: 50% 240px;
+                border-top-right-radius: 50% 240px;
+            }
+        }
+
+        /* Golden Glow Animations */
+        @keyframes pulseGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.45));
+            }
+            50% {
+                filter: drop-shadow(0 0 28px rgba(243, 217, 153, 0.85));
+            }
+        }
+
+        .glow-gold {
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        /* Drifting Petals / Sparkles */
+        .petal {
+            position: absolute;
+            pointer-events: none;
+            z-index: 10;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.9;
+            }
+            85% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Burst Particles on Click */
+        .burst-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: burstOut 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes burstOut {
+            0% {
+                transform: translate(0, 0) scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Shimmer Text Effect */
+        .text-gold-shimmer {
+            background: linear-gradient(110deg, #D4AF37 0%, #FFF3C4 45%, #D4AF37 60%, #B8860B 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 5s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Card Hover Effect */
+        .culture-card {
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+        .culture-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px -10px rgba(13, 74, 58, 0.18), 0 0 15px rgba(212, 175, 55, 0.3);
+            border-color: #D4AF37;
+        }
+
+        /* Compliment Fade Transition */
+        .compliment-fade {
+            animation: fadeScale 0.6s ease forwards;
+        }
+        @keyframes fadeScale {
+            0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-crimsonRoyal selection:text-goldLight">
+
+    <!-- 1. HERO SECTION -->
+    <header id="hero" class="relative min-h-screen w-full hero-gradient flex flex-col items-center justify-center overflow-hidden px-4 py-16 text-center">
+        <!-- Animated Zellige Overlay -->
+        <div class="absolute inset-0 zellige-dark-bg opacity-70 pointer-events-none"></div>
+        
+        <!-- Subtle Radial Vignette -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(7,44,34,0.65)_100%)] pointer-events-none"></div>
+
+        <!-- Floating Petals Container -->
+        <div id="petals-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+        <!-- Content Wrapper -->
+        <div class="relative z-20 max-w-3xl mx-auto flex flex-col items-center">
+            
+            <!-- Elegant Moroccan Flag Badge -->
+            <div class="mb-6 animate-float">
+                <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-black/25 backdrop-blur-md border border-goldAntique/50 shadow-xl glow-gold">
+                    <!-- Moroccan Flag SVG -->
+                    <svg class="w-9 h-6 rounded-sm shadow-sm border border-goldLight/30" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" aria-label="علم المغرب">
+                        <rect width="900" height="600" fill="#C1272D"/>
+                        <path d="M450 185 L524.5 414.5 L329.3 272.7 L570.7 272.7 L375.5 414.5 Z" fill="none" stroke="#006233" stroke-width="26" stroke-linejoin="miter"/>
+                    </svg>
+                    <span class="text-goldLight text-sm md:text-base font-medium tracking-wide">سحرٌ وأصالةٌ من أرض المغرب</span>
+                </div>
+            </div>
+
+            <!-- Ornamental Top Divider -->
+            <div class="flex items-center justify-center gap-4 mb-2 opacity-80">
+                <span class="w-12 md:w-24 h-[1px] bg-gradient-to-l from-goldAntique to-transparent"></span>
+                <svg class="w-5 h-5 text-goldAntique" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                </svg>
+                <span class="w-12 md:w-24 h-[1px] bg-gradient-to-r from-goldAntique to-transparent"></span>
+            </div>
+
+            <!-- Huge Calligraphic Title -->
+            <h1 class="font-ruqaa text-7xl sm:text-8xl md:text-9xl text-gold-shimmer drop-shadow-2xl leading-tight mb-4 py-2">
+                إلهام
+            </h1>
+
+            <!-- Poetic Subtitle -->
+            <p class="font-amiri text-2xl sm:text-3xl md:text-4xl text-sandWarm/95 leading-relaxed mb-10 max-w-2xl drop-shadow-md">
+                حكاية جمالٍ مغربيّ.. لا يشبه إلا الورد والياسمين
+            </p>
+
+            <!-- Interactive CTA Button -->
+            <button id="open-letter-btn" class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-goldAntique via-goldLight to-goldAntique text-emeraldDark font-bold text-lg shadow-[0_10px_30px_rgba(212,175,55,0.4)] hover:shadow-[0_15px_40px_rgba(243,217,153,0.65)] transform hover:-translate-y-1 transition-all duration-300 cursor-pointer">
+                <span>افتحي رسالة القلب</span>
+                <svg class="w-5 h-5 text-crimsonRoyal transition-transform duration-300 group-hover:scale-125" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Subtle Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce opacity-60">
+            <svg class="w-6 h-6 text-goldLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </header>
+
+    <!-- 2. POETIC LOVE LETTER SECTION -->
+    <section id="letter" class="relative py-20 md:py-28 px-4 zellige-bg">
+        <div class="max-w-3xl mx-auto reveal">
+            <!-- Moroccan Arch Parchment Card -->
+            <div class="moroccan-arch bg-gradient-to-b from-[#FFFDF9] to-sandCard border-2 border-goldAntique/70 shadow-[0_25px_60px_-15px_rgba(13,74,58,0.18)] p-8 pt-16 sm:p-12 sm:pt-20 md:p-16 md:pt-24 text-center relative overflow-hidden">
+                
+                <!-- Inner Delicate Arch Border -->
+                <div class="absolute inset-3 moroccan-arch border border-goldAntique/30 pointer-events-none"></div>
+
+                <!-- Top Emblem -->
+                <div class="absolute top-6 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-emeraldDeep flex items-center justify-center border border-goldLight shadow-md">
+                    <svg class="w-5 h-5 text-goldLight" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                    </svg>
+                </div>
+
+                <h2 class="font-ruqaa text-4xl sm:text-5xl text-crimsonRoyal mb-4">رسالة من القلب</h2>
+                
+                <!-- Gold Divider -->
+                <div class="flex items-center justify-center gap-3 mb-8">
+                    <span class="w-16 h-[1px] bg-goldAntique/60"></span>
+                    <span class="text-goldAntique text-lg">❖</span>
+                    <span class="w-16 h-[1px] bg-goldAntique/60"></span>
+                </div>
+
+                <div class="font-amiri text-xl sm:text-2xl text-emeraldDark/90 leading-[2.1] space-y-6 text-center max-w-2xl mx-auto">
+                    <p>
+                        يا <span class="text-crimsonRoyal font-bold">إلهام</span>.. يا اسماً يُلهم الروح كلما نُطق، ويا حضوراً يملأ الدنيا دفئاً وبهجة.
+                    </p>
+                    <p>
+                        في عينيكِ سكونٌ يشبه ليالي مراكش الساحرة حين تعانق النجوم، وفي ابتسامتكِ عذوبةٌ تفوق رشفة أتاي مغربي في أمسيةٍ هادئة. تحملين في روحكِ أصالة المغرب وجماله؛ رقيقةً كالورد، نقيةً كالياسمين، ونادرةً كالذهب الخالص.
+                    </p>
+                    <p>
+                        كل تفصيلةٍ فيكِ كأنها نُقشت بيد فنانٍ عاشق على جدار قصرٍ عريق، وكل لحظةٍ بقربكِ هي هديةٌ لا تُقدّر بثمن. حفظكِ الله لقلبي، وأدام نوركِ الذي يضيء أيامي.
+                    </p>
+                </div>
+
+                <div class="mt-10 pt-6 border-t border-goldAntique/30">
+                    <p class="font-ruqaa text-2xl sm:text-3xl text-emeraldDeep">دائماً وأبداً.. أنتِ الأجمل</p>
+                    <p class="font-amiri text-base sm:text-lg text-crimsonRoyal/80 mt-2">
+                        إعداد قيس الجازي
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. MOROCCAN BEAUTY & CULTURE GALLERY -->
+    <section id="gallery" class="relative py-20 px-4 bg-gradient-to-b from-sandWarm via-sandCard/60 to-sandWarm">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-1 rounded-full bg-emeraldDeep/10 text-emeraldDeep text-sm font-semibold mb-3 border border-emeraldDeep/20">
+                    مرايا الجمال المغربي
+                </span>
+                <h2 class="font-ruqaa text-4xl sm:text-5xl md:text-6xl text-emeraldDeep mb-4">أشياء تشبه جمالكِ</h2>
+                <p class="font-amiri text-xl text-crimsonRoyal/90 max-w-xl mx-auto">
+                    كل ما في المغرب من فنٍ وسحرٍ وأصالة.. يذكّرني بكِ يا إلهام
+                </p>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Card 1: Zellige -->
+                <div class="culture-card reveal bg-white/90 backdrop-blur-sm rounded-3xl p-8 border border-goldAntique/40 text-center flex flex-col items-center">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emeraldDeep to-emeraldDark flex items-center justify-center mb-6 shadow-lg border border-goldLight/40">
+                        <!-- Zellige Star Icon SVG -->
+                        <svg class="w-9 h-9 text-goldLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z" stroke-linejoin="round"/>
+                            <path d="M5 5L12 8L19 5L16 12L19 19L12 16L5 19L8 12L5 5Z" stroke-opacity="0.7" stroke-linejoin="round"/>
+                            <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-ruqaa text-3xl text-emeraldDeep mb-3">الزليج المغربي</h3>
+                    <p class="font-amiri text-lg text-gray-700 leading-relaxed">
+                        دقة تفاصيلك وجمالك المتناغم كفسيفساء قصرٍ عريق، كل نظرة إليكِ لوحة فنية.
+                    </p>
+                </div>
+
+                <!-- Card 2: Mint Tea -->
+                <div class="culture-card reveal bg-white/90 backdrop-blur-sm rounded-3xl p-8 border border-goldAntique/40 text-center flex flex-col items-center">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-crimsonRoyal to-crimsonDark flex items-center justify-center mb-6 shadow-lg border border-goldLight/40">
+                        <!-- Moroccan Tea Glass SVG -->
+                        <svg class="w-9 h-9 text-goldLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 8h12l-1.5 11a2 2 0 0 1-2 1.7H9.5a2 2 0 0 1-2-1.7L6 8z"/>
+                            <path d="M6.5 12h11" stroke-opacity="0.6"/>
+                            <path d="M6.8 15.5h10.4" stroke-opacity="0.6"/>
+                            <path d="M9 5c0-1.5 1.5-2 1.5-3"/>
+                            <path d="M13 5c0-1.5 1.5-2 1.5-3"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-ruqaa text-3xl text-crimsonRoyal mb-3">أتاي بالنعناع</h3>
+                    <p class="font-amiri text-lg text-gray-700 leading-relaxed">
+                        دفء حضورك وعذوبة حديثك، ككأس أتاي مغربي في أمسيةٍ هادئة تحت النجوم.
+                    </p>
+                </div>
+
+                <!-- Card 3: Argan Gold -->
+                <div class="culture-card reveal bg-white/90 backdrop-blur-sm rounded-3xl p-8 border border-goldAntique/40 text-center flex flex-col items-center">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#B8860B] to-[#8C6200] flex items-center justify-center mb-6 shadow-lg border border-goldLight/40">
+                        <!-- Golden Drop SVG -->
+                        <svg class="w-9 h-9 text-sandWarm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                            <path d="M9.5 14.5a3 3 0 0 0 3 2" stroke-opacity="0.7"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-ruqaa text-3xl text-[#8C6200] mb-3">شجر الأركان وذهب المغرب</h3>
+                    <p class="font-amiri text-lg text-gray-700 leading-relaxed">
+                        ندرتك وقيمتك الغالية، كزيت الأركان الذهبي الذي لا يليق إلا بالملكات.
+                    </p>
+                </div>
+
+                <!-- Card 4: Chefchaouen Blue -->
+                <div class="culture-card reveal bg-white/90 backdrop-blur-sm rounded-3xl p-8 border border-goldAntique/40 text-center flex flex-col items-center">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#1D6FA5] to-[#12466B] flex items-center justify-center mb-6 shadow-lg border border-goldLight/40">
+                        <!-- Arch Doorway SVG -->
+                        <svg class="w-9 h-9 text-sandWarm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 21V11a7 7 0 0 1 14 0v10"/>
+                            <path d="M3 21h18"/>
+                            <path d="M12 11v10"/>
+                            <circle cx="12" cy="7" r="1.5" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-ruqaa text-3xl text-[#12466B] mb-3">المدينة الزرقاء شفشاون</h3>
+                    <p class="font-amiri text-lg text-gray-700 leading-relaxed">
+                        صفاء قلبك وهدوء روحك، كأزقة شفشاون الساحرة حين تعانق السماء.
+                    </p>
+                </div>
+
+                <!-- Card 5: Marrakech Lanterns -->
+                <div class="culture-card reveal bg-white/90 backdrop-blur-sm rounded-3xl p-8 border border-goldAntique/40 text-center flex flex-col items-center">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emeraldDeep to-emeraldDark flex items-center justify-center mb-6 shadow-lg border border-goldLight/40">
+                        <!-- Moroccan Lantern SVG -->
+                        <svg class="w-9 h-9 text-goldLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2v3"/>
+                            <path d="M9 5h6l2 4-2 9H9l-2-9 2-4z"/>
+                            <path d="M8 18h8"/>
+                            <path d="M12 9v5"/>
+                            <circle cx="12" cy="11.5" r="1.5" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-ruqaa text-3xl text-emeraldDeep mb-3">فوانيس مراكش</h3>
+                    <p class="font-amiri text-lg text-gray-700 leading-relaxed">
+                        نورك الذي يضيء العتمة ويملأ أيامي بهجةً ودفئاً.
+                    </p>
+                </div>
+
+                <!-- Card 6: Moroccan Caftan -->
+                <div class="culture-card reveal bg-white/90 backdrop-blur-sm rounded-3xl p-8 border border-goldAntique/40 text-center flex flex-col items-center">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-crimsonRoyal to-crimsonDark flex items-center justify-center mb-6 shadow-lg border border-goldLight/40">
+                        <!-- Royal Crown SVG -->
+                        <svg class="w-9 h-9 text-goldLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 18h20l-2-10-4 4-4-6-4 6-4-4-2 10z"/>
+                            <path d="M4 21h16"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-ruqaa text-3xl text-crimsonRoyal mb-3">القفطان المغربي</h3>
+                    <p class="font-amiri text-lg text-gray-700 leading-relaxed">
+                        أصالتك وأناقتك الملكية التي تأسر القلوب قبل العيون.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. INTERACTIVE "لماذا أحبكِ؟" COMPLIMENT GENERATOR -->
+    <section id="compliments" class="relative py-24 px-4 bg-gradient-to-br from-emeraldDark via-emeraldDeep to-[#09382C] text-sandWarm overflow-hidden">
+        <div class="absolute inset-0 zellige-dark-bg opacity-40 pointer-events-none"></div>
+        
+        <div class="relative z-10 max-w-2xl mx-auto text-center reveal">
+            <h2 class="font-ruqaa text-4xl sm:text-5xl text-goldLight mb-4">لماذا أحبكِ يا إلهام؟</h2>
+            <p class="font-amiri text-xl text-sandWarm/80 mb-10">
+                المسي الفانوس المغربي الذهبي لتضيء لكِ رسالة حبٍ جديدة
+            </p>
+
+            <!-- Golden Lantern Interactive Button -->
+            <button id="lantern-btn" class="group relative inline-flex items-center justify-center w-28 h-28 rounded-full bg-gradient-to-b from-goldLight/20 to-goldAntique/10 border-2 border-goldAntique shadow-[0_0_30px_rgba(212,175,55,0.35)] hover:shadow-[0_0_50px_rgba(243,217,153,0.75)] transition-all duration-300 transform hover:scale-105 active:scale-95 mb-10 cursor-pointer glow-gold">
+                <svg class="w-14 h-14 text-goldLight transition-transform duration-500 group-hover:rotate-6" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1a1 1 0 0 1 1 1v1.07A5.002 5.002 0 0 1 17 8v1h1a1 1 0 0 1 1 1v2a1 1 0 0 1-.4.8L17 14v5a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-5l-1.6-1.2A1 1 0 0 1 5 12v-2a1 1 0 0 1 1-1h1V8a5.002 5.002 0 0 1 4-4.93V2a1 1 0 0 1 1-1zm0 7a3 3 0 0 0-3 3v5h6v-5a3 3 0 0 0-3-3z"/>
+                </svg>
+            </button>
+
+            <!-- Message Display Box -->
+            <div class="min-h-[140px] flex items-center justify-center p-6 sm:p-8 rounded-3xl bg-black/25 backdrop-blur-md border border-goldAntique/40 shadow-2xl">
+                <p id="compliment-text" class="font-amiri text-2xl sm:text-3xl text-goldLight leading-relaxed">
+                    اضغطي على الفانوس أعلاه.. لأخبركِ سراً من أسرار جمالكِ
+                </p>
+            </div>
+            
+            <p class="mt-4 text-sm text-sandWarm/60" id="compliment-counter">1 / 8</p>
+        </div>
+    </section>
+
+    <!-- 5. MOROCCAN FLAG & CLOSING DEDICATION FOOTER -->
+    <footer class="relative py-16 px-4 bg-crimsonDark text-sandWarm text-center border-t-4 border-goldAntique/60 overflow-hidden">
+        <div class="absolute inset-0 zellige-dark-bg opacity-25 pointer-events-none"></div>
+        
+        <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
+            
+            <!-- Moroccan Flag Flanked by Golden Roses -->
+            <div class="flex items-center justify-center gap-6 mb-8">
+                <!-- Left Golden Rose / Star -->
+                <svg class="w-8 h-8 text-goldLight opacity-80" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                </svg>
+
+                <!-- Moroccan Flag Emblem -->
+                <svg class="w-24 h-16 rounded-lg shadow-[0_10px_25px_rgba(0,0,0,0.4)] border-2 border-goldAntique" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" aria-label="علم المغرب">
+                    <rect width="900" height="600" fill="#C1272D"/>
+                    <path d="M450 185 L524.5 414.5 L329.3 272.7 L570.7 272.7 L375.5 414.5 Z" fill="none" stroke="#006233" stroke-width="26" stroke-linejoin="miter"/>
+                </svg>
+
+                <!-- Right Golden Rose / Star -->
+                <svg class="w-8 h-8 text-goldLight opacity-80" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                </svg>
+            </div>
+
+            <h3 class="font-ruqaa text-3xl sm:text-4xl text-goldLight mb-3 leading-relaxed">
+                لكِ يا إلهام.. يا أجمل ما أهداه المغرب لهذا العالم.
+            </h3>
+
+            <div class="w-24 h-[1px] bg-goldAntique/50 my-4"></div>
+
+            <p class="font-amiri text-xl text-sandWarm/90">
+                بكل الحب والتقدير.
+            </p>
+
+            <!-- Attribution Badge -->
+            <div class="mt-6 inline-flex items-center gap-3 px-6 py-2.5 rounded-full bg-black/25 backdrop-blur-sm border border-goldAntique/50 shadow-lg glow-gold">
+                <svg class="w-4 h-4 text-goldLight" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                </svg>
+                <span class="font-tajawal text-sm sm:text-base font-medium text-goldLight tracking-wide">
+                    إعداد قيس الجازي
+                </span>
+                <svg class="w-4 h-4 text-goldLight" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                </svg>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT -->
+    <script>
+        // 1. Floating Golden Petals & Sparkles in Hero
+        const petalsContainer = document.getElementById('petals-container');
+        const petalSymbols = ['✦', '❀', '✧', '♥', '✿'];
+        const petalColors = ['#F3D999', '#D4AF37', '#FAF5EB', '#E8B4B8'];
+
+        function createPetal() {
+            const petal = document.createElement('span');
+            petal.classList.add('petal');
+            petal.textContent = petalSymbols[Math.floor(Math.random() * petalSymbols.length)];
+            
+            const size = Math.random() * 14 + 10;
+            const left = Math.random() * 100;
+            const duration = Math.random() * 8 + 7;
+            const color = petalColors[Math.floor(Math.random() * petalColors.length)];
+            
+            petal.style.fontSize = `${size}px`;
+            petal.style.left = `${left}%`;
+            petal.style.color = color;
+            petal.style.animationDuration = `${duration}s`;
+            petal.style.opacity = Math.random() * 0.6 + 0.3;
+
+            petalsContainer.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, duration * 1000);
+        }
+
+        // Seed initial petals & spawn continuously
+        for (let i = 0; i < 15; i++) {
+            setTimeout(createPetal, i * 400);
+        }
+        setInterval(createPetal, 900);
+
+        // 2. Burst Effect Function for Buttons
+        function triggerBurst(x, y) {
+            const count = 18;
+            const symbols = ['✦', '♥', '❀', '✧'];
+            const colors = ['#F3D999', '#D4AF37', '#8B1E28', '#FFFFFF'];
+
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('span');
+                particle.classList.add('burst-particle');
+                particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+                particle.style.color = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.fontSize = `${Math.random() * 14 + 12}px`;
+
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+                const distance = Math.random() * 120 + 60;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance - 40;
+                const rot = Math.random() * 360 - 180;
+
+                particle.style.setProperty('--tx', `${tx}px`);
+                particle.style.setProperty('--ty', `${ty}px`);
+                particle.style.setProperty('--rot', `${rot}deg`);
+
+                document.body.appendChild(particle);
+
+                setTimeout(() => particle.remove(), 1400);
+            }
+        }
+
+        // 3. Open Letter Button
+        const openLetterBtn = document.getElementById('open-letter-btn');
+        openLetterBtn.addEventListener('click', (e) => {
+            const rect = openLetterBtn.getBoundingClientRect();
+            triggerBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            
+            setTimeout(() => {
+                document.getElementById('letter').scrollIntoView({ behavior: 'smooth' });
+            }, 300);
+        });
+
+        // 4. Compliment Generator (Interactive Moroccan Lantern)
+        const compliments = [
+            "لأن في عينيكِ هدوء شفشاون، وفي قلبكِ دفء مراكش.",
+            "لأنكِ تجمعين بين رقة الورد المغربي وشموخ جبال الأطلس.",
+            "لأن وجودكِ في حياتي يشبه رشفة أتاي دافئة في ليلة شتوية هادئة.",
+            "لأن أصالتكِ وأخلاقكِ تسبق جمالكِ، وكلاهما يأسر القلب.",
+            "لأن ضحكتكِ تنير العتمة كما تضيء الفوانيس أزقة المدينة القديمة.",
+            "لأنكِ نادرة كالأركان الذهبي.. لا مثيل لكِ ولا بديل.",
+            "لأن كل تفصيلة فيكِ متناغمة ورائعة كلوحة زليجٍ ملكية.",
+            "لأنكِ ببساطة.. إلهام، أجمل ما أهداه المغرب لهذا العالم."
+        ];
+
+        let currentIndex = 0;
+        const lanternBtn = document.getElementById('lantern-btn');
+        const complimentText = document.getElementById('compliment-text');
+        const complimentCounter = document.getElementById('compliment-counter');
+
+        lanternBtn.addEventListener('click', () => {
+            const rect = lanternBtn.getBoundingClientRect();
+            triggerBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+            complimentText.classList.remove('compliment-fade');
+            void complimentText.offsetWidth; // trigger reflow
+            
+            complimentText.textContent = compliments[currentIndex];
+            complimentCounter.textContent = `${currentIndex + 1} / ${compliments.length}`;
+            complimentText.classList.add('compliment-fade');
+
+            currentIndex = (currentIndex + 1) % compliments.length;
+        });
+
+        // 5. Scroll Reveal Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
